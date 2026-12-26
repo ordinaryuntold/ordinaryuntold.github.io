@@ -1,16 +1,182 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" data-l="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Ordinary Untold Studio · 未叙工作室</title>
-<style>body{max-width:640px;margin:0 auto;padding:40px 20px;font:16px/1.65 -apple-system,"PingFang SC",sans-serif;color:#2a1d16;background:#fbf6ec}h1{font-size:26px;margin:0}h2{margin-top:32px;font-size:20px;color:#b3261c}a{color:#b3261c}</style></head>
+<meta name="description" content="Small games about ordinary days. 平常日子里的小事，做成了游戏。">
+<meta property="og:title" content="The Ordinary Untold Studio · 未叙工作室">
+<meta property="og:description" content="Small games about ordinary days. 平常日子里的小事，做成了游戏。">
+<meta property="og:image" content="https://ordinaryuntold.github.io/art/og.jpg">
+<meta property="og:url" content="https://ordinaryuntold.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="art/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="art/touch.png">
+<link rel="preload" href="fonts/wenkai.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* 语言：先看上次选的，再看系统语言 */
+(function(){var l=null;try{l=localStorage.getItem('lang')}catch(e){}var q=/[?&]lang=(en|zh|tc)\b/.exec(location.search);if(q)l=q[1];
+if(!/^(en|zh|tc)$/.test(l||'')){var n=navigator.language||'';l=/^zh/i.test(n)?(/hant|tw|hk|mo/i.test(n)?'tc':'zh'):'en'}
+var h=document.documentElement;h.dataset.l=l;h.lang={en:'en',zh:'zh-Hans',tc:'zh-Hant'}[l]})();
+</script>
+<style>
+@font-face{font-family:WK;src:url(fonts/wenkai.woff2) format("woff2");font-display:swap}
+@font-face{font-family:WKp;src:url(fonts/wenkai-sc-punct.woff2) format("woff2");font-display:swap;unicode-range:U+3001-3002,U+FF01-FF1F}
+:root{
+  --title:WK,"Kaiti SC","Kaiti TC",KaiTi,serif;
+  --text:-apple-system,"PingFang SC","PingFang TC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,80px);
+}
+/* 一天五个时辰，各有各的底色和字色 */
+.temple{--bg:#d9e6df;--ink:#1b3a35}
+.stones{--bg:#8fd2ec;--ink:#0b3350}
+.offwork{--bg:#ee9480;--ink:#331210}
+.blocks{--bg:#564f45;--ink:#f7ecd8}
+.pilipala{--bg:#222f66;--ink:#ffe6b3}
+[data-l=zh]{--title:WKp,WK,"Kaiti SC",KaiTi,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.75 var(--text);color:#1b3a35;background:#f4f7f5}
+h1,h2,p{margin:0;font-weight:400}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+/* 三种文字都写在页面里，只显示选中的那种 */
+[data-l=en] :is([lang=zh-Hans],[lang=zh-Hant]),[data-l=zh] :is([lang=en],[lang=zh-Hant]),[data-l=tc] :is([lang=en],[lang=zh-Hans]){display:none}
+
+.top{min-height:100svh;display:flex;flex-direction:column}
+.name{padding:clamp(20px,3.4vh,40px) var(--pad) clamp(28px,5vh,56px)}
+.langs{display:flex;justify-content:flex-end;gap:4px;margin-right:-10px}
+.langs button{font:inherit;font-size:15px;color:inherit;background:none;border:0;padding:8px 10px;min-height:44px;cursor:pointer;opacity:.6}
+.langs button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+h1{font:400 clamp(42px,7.2vw,112px)/1.08 var(--title);margin-top:clamp(4px,3vh,40px);text-wrap:balance}
+[data-l=zh] h1,[data-l=tc] h1{font-size:clamp(54px,9vw,140px);letter-spacing:.04em}
+.name p{font-size:clamp(17px,1.5vw,22px);margin-top:.7em}
+
+.day{flex:1;display:flex;min-height:380px}
+.day a{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);text-decoration:none;transition:flex-grow .5s cubic-bezier(.2,.7,.2,1)}
+.day a:is(:hover,:focus-visible){flex-grow:1.5}
+.day a:focus-visible{outline-offset:-6px}
+.day .pic{flex:1;min-height:0;position:relative;overflow:hidden}
+.day img{position:absolute;inset:0;object-position:var(--p,50% 50%)}
+.day b{font:400 clamp(18px,1.75vw,27px)/1.25 var(--title);padding:.75em .9em .85em;min-height:4.1em}
+[data-l=zh] .day b,[data-l=tc] .day b{min-height:0;font-size:clamp(20px,2vw,31px)}
+
+.scene{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);background:var(--bg);color:var(--ink)}
+.scene .pic{position:relative;min-height:max(460px,min(92vh,64vw))}
+.scene img{position:absolute;inset:0;object-position:var(--p,50% 50%)}
+.say{padding:clamp(40px,8vh,96px) clamp(28px,4vw,72px) clamp(40px,8vh,96px) var(--pad);align-self:center}
+h2{font:400 clamp(36px,4.3vw,66px)/1.12 var(--title);text-wrap:balance}
+.say .when{font:400 clamp(20px,1.75vw,27px)/1.45 var(--title);margin-top:.9em}
+.say .what{margin-top:.9em;max-width:28em;font-size:clamp(17px,1.25vw,20px)}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:1.9em}
+.store{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;padding:.72em 1.35em;font-size:17px;line-height:1.4}
+.store:hover{text-decoration:underline;text-underline-offset:4px}
+.soon{padding:.72em 0;line-height:1.4;font-size:17px;font-weight:600}
+.go .small{font-size:15px;text-underline-offset:4px;padding:10px 0}
+
+footer{background:#141c42;color:#d9def2;padding:clamp(56px,11vh,120px) var(--pad) 64px}
+footer .mail{font:400 clamp(21px,2.5vw,36px)/1.5 var(--title);max-width:24em}
+footer .mail a{display:inline-block;color:#ffe6b3;text-underline-offset:7px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+footer .foot{margin-top:3.4em;font-size:15px;opacity:.8}
+
+@media (max-width:760px){
+  .name{padding-bottom:24px}
+  h1{margin-top:0}
+  .day{flex-direction:column;min-height:0}
+  .day a{flex-direction:row;min-height:84px}
+  .day a:is(:hover,:focus-visible){flex-grow:1}
+  .day b,[data-l] .day b{flex:0 0 46%;align-self:center;min-height:0;padding:.4em .6em .4em var(--pad);font-size:20px}
+  [data-l=zh] .day b,[data-l=tc] .day b{font-size:24px}
+  .day img{object-position:var(--m,50% 50%)}
+  .scene{grid-template-columns:1fr}
+  .scene .pic{order:-1;min-height:104vw}
+  .say{padding:34px var(--pad) 60px}
+  .say .what{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.day a{transition:none}}
+</style>
+</head>
 <body>
-<h1>The Ordinary Untold Studio</h1><p>未叙工作室 · Pengju Chen</p>
-<h2>Pili Pala Firecrackers · 噼里啪啦</h2>
-<p>A New Year puzzle game: draw fuses across a snowy courtyard, set off chains of firecrackers and light the Finale.<br>春节解谜小游戏：在雪中的院子里画引线，点燃一串串鞭炮，送火到大礼花。</p>
-<h2>Mazu Moon Blocks · 筊杯</h2>
-<p>A quiet, realistic take on jiaobei, the wooden blocks cast in temples. Write a question on red paper, cast, then keep the paper or burn it.<br>安静、写实的掷筊 App：把想问的事写在红纸上，捧起筊杯，松手，再把纸收好或点燃。</p>
-<h2>Off Work On Time · 准点下班</h2>
-<p>A comic physics game: ride your office chair from floor 99 down to the last train, through every coworker in the way.<br>漫画风物理游戏：坐着办公椅从 99 楼滑到末班地铁，挡路的同事和老板都可以创飞。</p>
-<h2>Support · 帮助</h2>
-<p>Questions, bugs or lost progress? Email us and we'll help.<br>遇到问题、发现 bug 或进度丢失，请发邮件给我们。<br><a href="mailto:brianchenpengju@gmail.com">brianchenpengju@gmail.com</a></p>
-<p>Privacy Policy · 隐私政策<br><a href="privacy.html">Pili Pala Firecrackers · 噼里啪啦</a><br><a href="jiaobei-privacy.html">Mazu Moon Blocks · 筊杯</a><br><a href="zhundianxiaban-privacy.html">Off Work On Time · 准点下班</a></p>
-</body></html>
+
+<header class="top">
+  <div class="name">
+    <div class="langs" role="group" aria-label="Language 语言">
+      <button type="button" data-set="en">English</button><button type="button" data-set="zh">简体</button><button type="button" data-set="tc">繁體</button>
+    </div>
+    <h1><span lang="en">The Ordinary Untold Studio</span><span lang="zh-Hans">未叙工作室</span><span lang="zh-Hant">未敘工作室</span></h1>
+    <p><span lang="en">Small games about ordinary days.</span><span lang="zh-Hans">平常日子里的小事，做成了游戏。</span><span lang="zh-Hant">平常日子裡的小事，做成了遊戲。</span></p>
+  </div>
+  <nav class="day" aria-label="Games 游戏">
+    <a class="temple" href="#temple" style="--p:52% 50%;--m:50% 64%"><span class="pic"><img src="art/temple-icon.webp" alt=""></span><b><span lang="en">Ink Temple</span><span lang="zh-Hans">云墨寺</span><span lang="zh-Hant">雲墨寺</span></b></a>
+    <a class="stones" href="#stones" style="--p:72% 50%;--m:50% 34%"><span class="pic"><img src="art/stones-icon.webp" alt=""></span><b><span lang="en">Skipping Stones</span><span lang="zh-Hans">打水漂</span><span lang="zh-Hant">打水漂</span></b></a>
+    <a class="offwork" href="#offwork" style="--p:38% 50%;--m:50% 18%"><span class="pic"><img src="art/offwork-icon.webp" alt=""></span><b><span lang="en">Off Work On Time</span><span lang="zh-Hans">准点下班</span><span lang="zh-Hant">準點下班</span></b></a>
+    <a class="blocks" href="#blocks" style="--p:58% 50%;--m:50% 26%"><span class="pic"><img src="art/blocks-icon.webp" alt=""></span><b><span lang="en">Mazu Moon Blocks</span><span lang="zh-Hans">筊杯</span><span lang="zh-Hant">筊杯</span></b></a>
+    <a class="pilipala" href="#pilipala" style="--p:44% 50%;--m:50% 48%"><span class="pic"><img src="art/pilipala-icon.webp" alt=""></span><b><span lang="en">Pili Pala Firecrackers</span><span lang="zh-Hans">噼里啪啦</span><span lang="zh-Hant">噼哩啪啦</span></b></a>
+  </nav>
+</header>
+
+<main>
+<section class="scene temple" id="temple">
+  <div class="say">
+    <h2><span lang="en">Ink Temple</span><span lang="zh-Hans">云墨寺</span><span lang="zh-Hant">雲墨寺</span></h2>
+    <p class="when"><span lang="en">Early morning. Sit in the temple for a while.</span><span lang="zh-Hans">清早，去寺里坐一会儿。</span><span lang="zh-Hant">清早，去寺裡坐一會兒。</span></p>
+    <p class="what"><span lang="en">A temple drawn in ink, and you can walk anywhere in it. Strike the wooden fish, turn the beads, light some incense, draw one fortune stick a day. Free, with no ads.</span><span lang="zh-Hans">一座水墨画出来的寺院，哪儿都可以走走。敲木鱼，转佛珠，上一炷香，一天求一支签。免费，没有广告。</span><span lang="zh-Hant">一座水墨畫出來的寺院，哪兒都可以走走。敲木魚，轉佛珠，上一炷香，一天求一支籤。免費，沒有廣告。</span></p>
+    <div class="go"><a class="store" href="https://apps.apple.com/app/id6851411908"><span lang="en">Get it on the App Store</span><span lang="zh-Hans">去 App Store 下载</span><span lang="zh-Hant">到 App Store 下載</span></a><a class="small" href="inktemple-privacy.html"><span lang="en">Privacy policy</span><span lang="zh-Hans">隐私政策</span><span lang="zh-Hant">隱私權政策</span></a></div>
+  </div>
+  <div class="pic" style="--p:0 50%"><img src="art/temple.webp" alt="Ink Temple 云墨寺"></div>
+</section>
+
+<section class="scene stones" id="stones">
+  <div class="say">
+    <h2><span lang="en">Skipping Stones: Long Summer</span><span lang="zh-Hans">打水漂</span><span lang="zh-Hant">打水漂</span></h2>
+    <p class="when"><span lang="en">School’s out. Race you to the river!</span><span lang="zh-Hans">放假啦，走，河边扔石头去！</span><span lang="zh-Hant">放假啦，走，去河邊丟石頭！</span></p>
+    <p class="what"><span lang="en">Swipe up and the stone flies. Erpang swears nobody in the village can throw farther than him. Beat him and he’ll give you a toy.</span><span lang="zh-Hans">手指往上一划，石头就出去啦。二胖老说全村没人扔得过他，你去跟他比一场呗。赢了他，他会送你一样好玩的。</span><span lang="zh-Hant">手指往上一滑，石頭就飛出去啦。二胖老說全村沒人丟得過他，你去跟他比一場嘛。贏了他，他會送你一樣好玩的。</span></p>
+    <div class="go"><a class="store" href="https://apps.apple.com/app/id6851537315"><span lang="en">Get it on the App Store</span><span lang="zh-Hans">去 App Store 下载</span><span lang="zh-Hant">到 App Store 下載</span></a><a class="small" href="skipping-stones/"><span lang="en">Privacy policy</span><span lang="zh-Hans">隐私政策</span><span lang="zh-Hant">隱私權政策</span></a></div>
+  </div>
+  <div class="pic" style="--p:50% 60%"><img src="art/stones.webp" alt="Skipping Stones 打水漂" loading="lazy"></div>
+</section>
+
+<section class="scene offwork" id="offwork">
+  <div class="say">
+    <h2><span lang="en">Off Work On Time</span><span lang="zh-Hans">准点下班</span><span lang="zh-Hant">準點下班</span></h2>
+    <p class="when"><span lang="en">Six o’clock. Take the chair home!</span><span lang="zh-Hans">六点了，带椅下班！</span><span lang="zh-Hant">六點了，帶椅下班！</span></p>
+    <p class="what"><span lang="en">The company put sensors in the chairs. Stand up and you’re marked absent, so go home sitting down: 99 floors to the last train, and you can flatten every coworker on the way. The boss too.</span><span lang="zh-Hans">公司给椅子装了离岗检测，站起来就算旷工。那你就坐着椅子下班：从 99 楼一路滑下去，赶末班地铁。路上的同事和老板，你都可以创飞。</span><span lang="zh-Hant">公司在椅子上裝了離崗偵測，站起來就算曠職。那你就坐著椅子下班：從 99 樓一路滑下去，趕末班地鐵。路上的同事和老闆，你都可以撞飛。</span></p>
+    <div class="go"><span class="soon"><span lang="en">Coming soon to the App Store</span><span lang="zh-Hans">快要上架 App Store 了</span><span lang="zh-Hant">快要在 App Store 上架了</span></span><a class="small" href="zhundianxiaban-privacy.html"><span lang="en">Privacy policy</span><span lang="zh-Hans">隐私政策</span><span lang="zh-Hant">隱私權政策</span></a></div>
+  </div>
+  <div class="pic" style="--p:20% 50%"><img src="art/offwork.webp" alt="Off Work On Time 准点下班" loading="lazy"></div>
+</section>
+
+<section class="scene blocks" id="blocks">
+  <div class="say">
+    <h2><span lang="en">Mazu Moon Blocks</span><span lang="zh-Hans">筊杯</span><span lang="zh-Hant">筊杯</span></h2>
+    <p class="when"><span lang="en">Evening, and you still can’t decide.</span><span lang="zh-Hans">傍晚，有件事还没想好。</span><span lang="zh-Hant">傍晚，有件事還沒想好。</span></p>
+    <p class="what"><span lang="en">Write it on red paper, pick up the two wooden blocks, and let go. Keep the paper afterwards, or light it.</span><span lang="zh-Hans">写在红纸上，捧起筊杯，松手。问完了，纸可以收着，也可以点燃。</span><span lang="zh-Hant">寫在紅紙上，捧起筊杯，鬆手。問完了，紙可以收著，也可以點燃。</span></p>
+    <div class="go"><a class="store" href="https://apps.apple.com/app/id6851002561"><span lang="en">Get it on the App Store</span><span lang="zh-Hans">去 App Store 下载</span><span lang="zh-Hant">到 App Store 下載</span></a><a class="small" href="jiaobei-privacy.html"><span lang="en">Privacy policy</span><span lang="zh-Hans">隐私政策</span><span lang="zh-Hant">隱私權政策</span></a></div>
+  </div>
+  <div class="pic" style="--p:50% 60%"><img src="art/blocks.webp" alt="Mazu Moon Blocks 筊杯" loading="lazy"></div>
+</section>
+
+<section class="scene pilipala" id="pilipala">
+  <div class="say">
+    <h2><span lang="en">Pili Pala Firecrackers</span><span lang="zh-Hans">噼里啪啦</span><span lang="zh-Hant">噼哩啪啦</span></h2>
+    <p class="when"><span lang="en">New Year’s Eve. Come out to the yard!</span><span lang="zh-Hans">除夕夜，到院子里放炮！</span><span lang="zh-Hant">除夕夜，到院子裡放炮！</span></p>
+    <p class="what"><span lang="en">Draw a fuse to string the firecrackers together, light it, and let them crackle all the way to the Finale. 109 levels, and a Nian or two to scare off.</span><span lang="zh-Hans">画一条引线，把鞭炮都连起来，点上火，一路炸到大礼花。一共 109 关，年兽来了就把它吓跑。</span><span lang="zh-Hant">畫一條引線，把鞭炮都連起來，點上火，一路炸到大禮花。一共 109 關，年獸來了就把牠嚇跑。</span></p>
+    <div class="go"><a class="store" href="https://apps.apple.com/app/id6845902250"><span lang="en">Get it on the App Store</span><span lang="zh-Hans">去 App Store 下载</span><span lang="zh-Hant">到 App Store 下載</span></a><a class="small" href="privacy.html"><span lang="en">Privacy policy</span><span lang="zh-Hans">隐私政策</span><span lang="zh-Hant">隱私權政策</span></a></div>
+  </div>
+  <div class="pic" style="--p:50% 20%"><img src="art/pilipala.webp" alt="Pili Pala Firecrackers 噼里啪啦" loading="lazy"></div>
+</section>
+</main>
+
+<footer id="support">
+  <p class="mail"><span lang="en">Found a bug, lost your progress, or have a question? Write to us:</span><span lang="zh-Hans">遇到问题、发现 bug，或者进度丢了，写信给我们：</span><span lang="zh-Hant">遇到問題、發現 bug，或者進度不見了，寫信給我們：</span> <a href="mailto:brianchenpengju@gmail.com">brianchenpengju@gmail.com</a></p>
+  <p class="foot">© 2026 The Ordinary Untold Studio 未叙工作室, Pengju Chen</p>
+</footer>
+
+<script>
+(function(){var h=document.documentElement,b=document.querySelectorAll('[data-set]');
+function show(l){h.dataset.l=l;h.lang={en:'en',zh:'zh-Hans',tc:'zh-Hant'}[l];b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.set===l)})}
+b.forEach(function(x){x.onclick=function(){show(x.dataset.set);try{localStorage.setItem('lang',x.dataset.set)}catch(e){}}});show(h.dataset.l)})();
+</script>
+</body>
+</html>
